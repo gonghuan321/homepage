@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:system-ui;}
+        nav {background:#2c3e50;color:white;padding:1rem;text-align:center;}
+        .banner {background:linear-gradient(135deg,#3498db,#9b59b6);color:white;padding:80px 20px;text-align:center;}
+        .container {max-width:900px;margin:30px auto;padding:0 20px;}
+        section {margin:40px 0;}
+        h2 {border-left:4px solid #3498db;padding-left:10px;margin-bottom:15px;}
+        .skill-item {margin:8px 0;}
+        button {padding:8px 16px;background:#3498db;color:white;border:none;border-radius:6px;cursor:pointer;}
+        #backTop {position:fixed;bottom:20px;right:20px;display:none;}
+    </style>
+</head>
+<body>
+    <nav>我的个人主页</nav>
+    <div class="banner">
+        <h1>你好</h1>
+        <p id="greetText"></p>
+        <button onclick="sayHi()">打个招呼</button>
+    </div>
+    <div class="container">
+        <section>
+            <h2>关于我</h2>
+            <p>我是计算机专业大一学生，正在学习网页、C语言等内容。</p>
+        </section>
+        <section>
+            <h2>技能</h2>
+            <div class="skill-item"> C语言</div>
+            <div class="skill-item"> HTML 网页基础</div>
+            <div class="skill-item"> Git / Gitee 版本控制</div>
+        </section>
+        <section>
+            <h2>联系我</h2>
+            <p>Gitee：https://gitee.com/gonghuan321</p>
+        </section>
+    </div>
+    <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部</button>
+
+    <script>
+        // 时段问候
+        function setGreet(){
+            let h = new Date().getHours();
+            let text;
+            if(h<12) text="早上好！";
+            else if(h<18) text="下午好！";
+            else text="晚上好！";
+            document.getElementById("greetText").innerText = text;
+        }
+        setGreet();
+        function sayHi(){alert("很高兴认识你！");}
+        // 回到顶部按钮显示
+        window.onscroll = ()=>{
+            document.getElementById("backTop").style.display = window.scrollY>100 ? "block":"none";
+        }
+    </script>
+</body>
+</html>
